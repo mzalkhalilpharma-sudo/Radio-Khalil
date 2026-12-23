@@ -364,8 +364,7 @@
   </div>
 
   <script>
-    // ضع رابط الـ CSV المنشور من Google Sheets هنا
-    const CSV_URL = "PUT_YOUR_PUBLISHED_RADIO_SHEET_CSV_URL_HERE";
+    const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSGs1liSrWAvOosU9jHq2zV-AqFNRzP5dytZ3PU5GqIAX3rjmJsNrc1JC7AsvWp_VwoIU2UxglMZdh8/pub?output=csv";
 
     let schedule = [];
     let activeSlotIdx = -1;
@@ -559,7 +558,7 @@
         }
         selectSlot(getCurrentSlotIndex(), false);
       } catch (err) {
-        nowTitle.textContent = "ضع رابط CSV المنشور في الكود لتشغيل الراديو";
+        nowTitle.textContent = "حدث خطأ أثناء تحميل الشيت. تأكد من أن الرابط منشور كـ CSV.";
       }
     }
 
