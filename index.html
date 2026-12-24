@@ -1,35 +1,18 @@
-<!-- مكان ظهور المشغل -->
-<div id="radio-player"></div>
+function normalizeAudioUrl(url) {
+  const clean = (url || "").trim();
+  if (!clean) return "";
 
-<script>
-  function renderRadioPlayer(url, containerId = 'radio-player') {
-    const container = document.getElementById(containerId);
-    if (!container || !url) return;
-
-    // التحقق مما إذا كان الرابط من Google Drive واستخراج الـ ID
-    const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-
-    if (driveMatch && driveMatch[1]) {
-      const fileId = driveMatch[1];
-      container.innerHTML = `
-        <iframe
-          src="https://drive.google.com/file/d/${fileId}/preview"
-          width="100%"
-          height="64"
-          style="border: none; border-radius: 8px;"
-          allow="autoplay">
-        </iframe>
-      `;
-    } else {
-      // تشغيل مباشر لو كان رابط MP3 عادي
-      container.innerHTML = `
-        <audio controls style="width: 100%;" src="${url}">
-          المتصفح لا يدعم تشغيل الصوت.
-        </audio>
-      `;
-    }
+  // صيغة: https://drive.google.com/file/d/FILE_ID/view...
+  const fileMatch = clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (fileMatch && fileMatch[1]) {
+    return `https://drive.google.com/uc?export=download&id=${fileMatch[1]}`;
   }
 
-  // تجربة سريعة برابطك
-  renderRadioPlayer("https://drive.google.com/file/d/1kZMiW-bayfrATdpflPYjZK-NXcRFJQ4j/view?usp=sharing");
-</script>
+  // صيغة: https://drive.google.com/open?id=FILE_ID أو uc?id=FILE_ID
+  const idMatch = clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (clean.includes("drive.google.com") && idMatch && idMatch[1]) {
+    return `https://drive.google.com/uc?export=download&id=${idMatch[1]}`;
+  }
+
+  return clean;
+}
