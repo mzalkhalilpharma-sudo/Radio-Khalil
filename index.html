@@ -182,6 +182,16 @@
       margin-bottom: 14px;
     }
 
+    #driveFallbackFrame {
+      display: none;
+      width: 100%;
+      height: 76px;
+      border: 0;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      background: #0b1120;
+    }
+
     .controls {
       display: flex;
       align-items: center;
@@ -354,6 +364,9 @@
         </div>
         <input type="range" id="seekBar" class="seek" min="0" max="100" value="0" />
 
+        <!-- مشغل معاينة Google Drive الاحتياطي -->
+        <iframe id="driveFallbackFrame" allow="autoplay"></iframe>
+
         <div class="controls">
           <button class="btn-main" id="playBtn">▶ تشغيل الراديو</button>
           <button class="btn-sec" id="nextTrackBtn" title="التراك التالي">⏭ التالي</button>
@@ -397,6 +410,7 @@
     const trackCounter = document.getElementById("trackCounter");
     const timeLabel = document.getElementById("timeLabel");
     const seekBar = document.getElementById("seekBar");
+    const driveFrame = document.getElementById("driveFallbackFrame");
     const playBtn = document.getElementById("playBtn");
     const nextTrackBtn = document.getElementById("nextTrackBtn");
     const syncBtn = document.getElementById("syncBtn");
@@ -419,20 +433,39 @@
       if (!clean) return [];
       const driveId = extractDriveId(clean);
       if (!driveId) {
-        return [{ src: clean, viewUrl: clean, isDrive: false }];
+        return [{ src: clean, viewUrl: clean, isDrive: false, driveId: "" }];
       }
       return [
         {
           src: `https://docs.google.com/uc?export=download&id=${driveId}`,
           viewUrl: `https://drive.google.com/file/d/${driveId}/view?usp=sharing`,
-          isDrive: true
+          isDrive: true,
+          driveId
         },
         {
           src: `https://drive.usercontent.google.com/download?id=${driveId}&export=download`,
           viewUrl: `https://drive.google.com/file/d/${driveId}/view?usp=sharing`,
-          isDrive: true
+          isDrive: true,
+          driveId
         }
       ];
+    }
+
+    function hideDrivePreview() {
+      driveFrame.style.display = "none";
+      driveFrame.src = "";
+      seekBar.style.display = "block";
+    }
+
+    function showDrivePreview(driveId) {
+      audio.pause();
+      audio.removeAttribute("src");
+      seekBar.style.display = "none";
+      driveFrame.src = `https://drive.google.com/file/d/${driveId}/preview`;
+      driveFrame.style.display = "block";
+      isPlaying = false;
+      playBtn.textContent = "▶ تشغيل الراديو";
+      statusNote.textContent = "تم التحويل لمشغل معاينة Drive المدمج (التشغيل المتسلسل التلقائي قد يتطلب الضغط على «التالي»).";
     }
 
     function parseCSV(text) {
@@ -494,6 +527,7 @@
     }
 
     function loadTrack(idx, autoPlay = false, candidateIdx = 0) {
+      hideDrivePreview();
       const slot = schedule[activeSlotIdx];
       if (!slot || !slot.tracks.length) {
         trackCounter.textContent = "لا توجد تراكات لهذه الفقرة";
@@ -526,14 +560,19 @@
           isPlaying = true;
           playBtn.textContent = "⏸ إيقاف مؤقت";
         }).catch(() => {
-          isPlaying = false;
-          playBtn.textContent = "▶ تشغيل الراديو";
+          if (currentCandidate.isDrive && currentCandidate.driveId) {
+            showDrivePreview(currentCandidate.driveId);
+          } else {
+            isPlaying = false;
+            playBtn.textContent = "▶ تشغيل الراديو";
+          }
         });
       }
     }
 
     function selectSlot(idx, autoPlay = false) {
       if (!schedule[idx]) return;
+      hideDrivePreview();
       activeSlotIdx = idx;
       const slot = schedule[idx];
       nowImg.src = slot.image_url || "https://picsum.photos/seed/radio/800/500";
@@ -552,10 +591,13 @@
     audio.addEventListener("error", () => {
       const slot = schedule[activeSlotIdx];
       const track = slot && slot.tracks[trackIdx];
-      if (track && fallbackIdx + 1 < track.candidates.length) {
+      if (!track) return;
+      if (fallbackIdx + 1 < track.candidates.length) {
         loadTrack(trackIdx, isPlaying, fallbackIdx + 1);
+      } else if (track.driveId) {
+        showDrivePreview(track.driveId);
       } else {
-        statusNote.textContent = "تعذّر التشغيل المباشر من المتصفح (قد يكون بسبب قيود Drive أو صلاحيات الملف). يمكنك فتحه عبر زر «فتح الملف».";
+        statusNote.textContent = "تعذّر التشغيل المباشر من المتصفح. يمكنك فتحه عبر زر «فتح الملف».";
         playBtn.textContent = "▶ إعادة المحاولة";
       }
     });
@@ -584,6 +626,8 @@
           const track = slot && slot.tracks[trackIdx];
           if (track && fallbackIdx + 1 < track.candidates.length) {
             loadTrack(trackIdx, true, fallbackIdx + 1);
+          } else if (track && track.driveId) {
+            showDrivePreview(track.driveId);
           } else {
             statusNote.textContent = "تعذّر تشغيل الصوت تلقائيًا؛ جرّب زر «فتح الملف».";
           }
@@ -626,7 +670,10 @@
               .split("|")
               .map(s => s.trim())
               .filter(Boolean)
-              .map(raw => ({ raw, candidates: buildAudioCandidates(raw) }));
+              .map(raw => {
+                const driveId = extractDriveId(raw);
+                return { raw, driveId, candidates: buildAudioCandidates(raw) };
+              });
 
             return {
               start_time: (start_time || "").trim(),
