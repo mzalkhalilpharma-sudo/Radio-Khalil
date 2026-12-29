@@ -15,10 +15,8 @@
       --brass: #c59b48;
       --brass-dark: #8c6827;
       --amber: #f59e0b;
-      --amber-glow: rgba(245, 158, 11, 0.4);
       --cloth: #e8d7b3;
       --ink: #1f140a;
-      --glass: rgba(255, 255, 255, 0.06);
     }
 
     * { box-sizing: border-box; }
@@ -36,10 +34,9 @@
       padding: 24px 16px;
     }
 
-    /* هيكل الراديو القديم */
     .radio-cabinet {
       width: 100%;
-      max-width: 1020px;
+      max-width: 1040px;
       background: linear-gradient(135deg, #462512 0%, #2e170a 100%);
       border: 18px solid #281408;
       border-radius: 36px;
@@ -51,7 +48,6 @@
       padding: 24px;
     }
 
-    /* الإطار النحاسي العلوي */
     .radio-header {
       display: flex;
       justify-content: space-between;
@@ -59,6 +55,8 @@
       border-bottom: 3px double var(--brass);
       padding-bottom: 14px;
       margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand-section {
@@ -85,12 +83,9 @@
       border-radius: 50%;
     }
 
-    .brand-title {
-      font-family: "Amiri", serif;
-    }
-
     .brand-title h1 {
       margin: 0;
+      font-family: "Amiri", serif;
       font-size: 32px;
       color: var(--brass);
       text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
@@ -101,8 +96,6 @@
       margin: 2px 0 0;
       font-size: 13px;
       color: #c9b39b;
-      font-family: "Cairo", sans-serif;
-      letter-spacing: 0.5px;
     }
 
     .on-air-badge {
@@ -134,17 +127,14 @@
       color: #fecaca;
       font-size: 14px;
       font-weight: 700;
-      letter-spacing: 1px;
     }
 
-    /* واجهة التحكم */
     .radio-grid {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 22px;
     }
 
-    /* المشغل الرئيسي */
     .player-panel {
       background: radial-gradient(circle at center, #231207 0%, #140903 100%);
       border: 4px solid #1a0b04;
@@ -154,24 +144,33 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      position: relative;
     }
 
-    .gramophone-eye {
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      border: 8px solid var(--brass);
-      background: #0d0603;
-      position: relative;
-      overflow: hidden;
-      box-shadow:
-        0 10px 25px rgba(0,0,0,0.6),
-        inset 0 0 30px rgba(0,0,0,0.9);
+    /* صف الصورة المربعة + مايك الإذاعة */
+    .stage-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 112px;
+      gap: 14px;
+      align-items: center;
       margin-bottom: 16px;
     }
 
-    .gramophone-eye img {
+    .program-square {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 240px;
+      border-radius: 18px;
+      border: 6px solid var(--brass);
+      background: #0d0603;
+      overflow: hidden;
+      box-shadow:
+        0 10px 25px rgba(0,0,0,0.65),
+        inset 0 0 25px rgba(0,0,0,0.85);
+    }
+
+    .program-square img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -180,14 +179,48 @@
 
     .tag-badge {
       position: absolute;
-      bottom: 12px;
-      background: rgba(26, 11, 4, 0.85);
+      bottom: 10px;
+      right: 10px;
+      background: rgba(26, 11, 4, 0.88);
       border: 1px solid var(--brass);
       color: var(--brass);
       padding: 3px 12px;
-      border-radius: 999px;
+      border-radius: 8px;
       font-size: 11px;
       font-weight: 700;
+    }
+
+    .mic-stand {
+      height: 240px;
+      background: linear-gradient(180deg, #2a170c 0%, #160b05 100%);
+      border: 2px solid rgba(197, 155, 72, 0.45);
+      border-radius: 18px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: inset 0 0 14px rgba(0,0,0,0.8);
+    }
+
+    .mic-svg {
+      width: 78px;
+      height: 168px;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.65));
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .mic-stand.live .mic-svg {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.55));
+    }
+
+    .mic-label {
+      font-size: 10px;
+      color: var(--brass);
+      font-weight: 700;
+      letter-spacing: 0.4px;
     }
 
     .now-playing-info {
@@ -218,7 +251,6 @@
       line-height: 1.5;
     }
 
-    /* مؤشر الذبذبة التناظري */
     .wave-tuning {
       width: 100%;
       background: #100602;
@@ -250,9 +282,9 @@
       background: #ef4444;
       box-shadow: 0 0 6px #ef4444;
       transform: translateX(-50%);
+      transition: left 0.3s ease;
     }
 
-    /* أزرار الراديو الكلاسيكية */
     .vintage-controls {
       display: flex;
       align-items: center;
@@ -275,9 +307,7 @@
       box-shadow: 0 6px 12px rgba(0,0,0,0.5);
     }
 
-    .dial-btn:active {
-      transform: scale(0.95);
-    }
+    .dial-btn:active { transform: scale(0.95); }
 
     .btn-play-vintage {
       flex: 1;
@@ -302,7 +332,6 @@
       text-align: center;
     }
 
-    /* شبكة القماش وجدول البرامج */
     .schedule-panel {
       background:
         radial-gradient(circle at center, rgba(201, 155, 72, 0.08) 0%, rgba(0,0,0,0) 80%),
@@ -345,16 +374,13 @@
 
     .vintage-slot {
       border-bottom: 1px dashed #cbb48b;
-      padding-bottom: 8px;
       cursor: pointer;
       transition: background 0.2s;
       padding: 6px 8px;
       border-radius: 6px;
     }
 
-    .vintage-slot:hover {
-      background: rgba(197, 155, 72, 0.15);
-    }
+    .vintage-slot:hover { background: rgba(197, 155, 72, 0.15); }
 
     .vintage-slot.active {
       background: #e6dac0;
@@ -388,7 +414,6 @@
       margin-top: 2px;
     }
 
-    /* الحاشية السفلية */
     .brass-plate {
       text-align: center;
       margin-top: 24px;
@@ -398,31 +423,31 @@
       color: #c9b39b;
     }
 
-    /* مشغل Drive الاحتياطي */
     #driveFallbackFrame {
       display: none;
       width: 100%;
       height: 72px;
       border: 2px solid var(--brass);
       border-radius: 12px;
-      margin-top: 12px;
+      margin-bottom: 12px;
     }
 
     @media (max-width: 768px) {
       .radio-grid { grid-template-columns: 1fr; }
       .radio-cabinet { border-width: 10px; padding: 14px; }
-      .gramophone-eye { width: 170px; height: 170px; }
+      .stage-row { grid-template-columns: 1fr 90px; }
+      .program-square, .mic-stand { max-height: 190px; height: 190px; }
+      .mic-svg { width: 64px; height: 130px; }
     }
   </style>
 </head>
 <body>
 
   <div class="radio-cabinet">
-    <!-- العارضة العلوية النحاسية -->
     <div class="radio-header">
       <div class="brand-section">
         <div class="logo-container">
-          <img src="https://i.postimg.cc/3wByjswt/image.png" alt="شعار صيدلية خليل" />
+          <img src="https://i.postimg.cc/xTz2xrq3/image.png" alt="شعار صيدلية خليل" />
         </div>
         <div class="brand-title">
           <h1>راديو خليل</h1>
@@ -435,13 +460,48 @@
       </div>
     </div>
 
-    <!-- شبكة التحكم -->
     <div class="radio-grid">
-      <!-- المشغل التناظري -->
       <div class="player-panel">
-        <div class="gramophone-eye">
-          <img id="nowImg" src="https://i.postimg.cc/3wByjswt/image.png" alt="الفقرة الحالية" />
-          <span class="tag-badge" id="nowType">برنامج</span>
+        <div class="stage-row">
+          <div class="program-square">
+            <img id="nowImg" src="https://i.postimg.cc/xTz2xrq3/image.png" alt="الفقرة الحالية" />
+            <span class="tag-badge" id="nowType">برنامج</span>
+          </div>
+
+          <div class="mic-stand" id="micStand" aria-label="مايك الإذاعة">
+            <svg class="mic-svg" viewBox="0 0 100 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#7c5b1e"/>
+                  <stop offset="45%" stop-color="#e5be6b"/>
+                  <stop offset="100%" stop-color="#6b4d16"/>
+                </linearGradient>
+                <radialGradient id="micCore" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#5a4536"/>
+                  <stop offset="100%" stop-color="#19100b"/>
+                </radialGradient>
+              </defs>
+              <!-- حلقة التعليق العلوية -->
+              <circle cx="50" cy="14" r="7" stroke="url(#brassGrad)" stroke-width="4"/>
+              <!-- جسم المايك الشريطي -->
+              <rect x="24" y="22" width="52" height="84" rx="22" fill="url(#brassGrad)" stroke="#3e2810" stroke-width="3"/>
+              <rect x="31" y="31" width="38" height="66" rx="15" fill="url(#micCore)"/>
+              <!-- خطوط الشبكة -->
+              <line x1="36" y1="45" x2="64" y2="45" stroke="#c59b48" stroke-width="2" opacity="0.7"/>
+              <line x1="36" y1="57" x2="64" y2="57" stroke="#c59b48" stroke-width="2" opacity="0.7"/>
+              <line x1="36" y1="69" x2="64" y2="69" stroke="#c59b48" stroke-width="2" opacity="0.7"/>
+              <line x1="36" y1="81" x2="64" y2="81" stroke="#c59b48" stroke-width="2" opacity="0.7"/>
+              <!-- لمبة البث على المايك -->
+              <circle id="micLed" cx="50" cy="96" r="4" fill="#7f1d1d"/>
+              <!-- قاعدة التثبيت -->
+              <path d="M36 106 H64 L57 124 H43 Z" fill="url(#brassGrad)"/>
+              <!-- العمود -->
+              <rect x="46" y="124" width="8" height="74" rx="3" fill="url(#brassGrad)"/>
+              <!-- القاعدة السفلية -->
+              <ellipse cx="50" cy="202" rx="28" ry="8" fill="url(#brassGrad)" stroke="#3e2810" stroke-width="2"/>
+            </svg>
+            <span class="mic-label" id="micLabel">STANDBY</span>
+          </div>
         </div>
 
         <div class="now-playing-info">
@@ -450,7 +510,6 @@
           <p class="now-desc" id="nowDesc"></p>
         </div>
 
-        <!-- مؤشر الذبذبة -->
         <div class="wave-tuning">
           <span>AM</span>
           <div class="analog-meter">
@@ -459,10 +518,8 @@
           <span>FM</span>
         </div>
 
-        <!-- مشغل Drive الاحتياطي -->
         <iframe id="driveFallbackFrame" allow="autoplay"></iframe>
 
-        <!-- الأزرار الكلاسيكية -->
         <div class="vintage-controls">
           <button class="dial-btn" id="syncBtn" title="العودة للفقرة الحالية">⏱</button>
           <button class="btn-play-vintage" id="playBtn">▶ تشغيل الراديو</button>
@@ -474,7 +531,6 @@
         <div class="track-status" id="statusNote" style="color:var(--brass);"></div>
       </div>
 
-      <!-- شبكة القماش وجدول البرامج -->
       <div class="schedule-panel">
         <div class="vintage-placard">
           <h2 class="placard-title">برنامج اليوم</h2>
@@ -485,7 +541,6 @@
       </div>
     </div>
 
-    <!-- لوحة التوقيع النحاسية -->
     <div class="brass-plate">
       مع تحيات مينا نزيه 🐊 • تصميم راديو كلاسيكي قديم
     </div>
@@ -493,6 +548,7 @@
 
   <script>
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSGs1liSrWAvOosU9jHq2zV-AqFNRzP5dytZ3PU5GqIAX3rjmJsNrc1JC7AsvWp_VwoIU2UxglMZdh8/pub?output=csv";
+    const FALLBACK_LOGO = "https://i.postimg.cc/xTz2xrq3/image.png";
 
     let schedule = [];
     let activeSlotIdx = -1;
@@ -510,12 +566,21 @@
     const trackCounter = document.getElementById("trackCounter");
     const needle = document.getElementById("needle");
     const driveFrame = document.getElementById("driveFallbackFrame");
+    const micStand = document.getElementById("micStand");
+    const micLed = document.getElementById("micLed");
+    const micLabel = document.getElementById("micLabel");
     const playBtn = document.getElementById("playBtn");
     const nextTrackBtn = document.getElementById("nextTrackBtn");
     const syncBtn = document.getElementById("syncBtn");
     const externalLinkBtn = document.getElementById("externalLinkBtn");
     const statusNote = document.getElementById("statusNote");
     const scheduleList = document.getElementById("scheduleList");
+
+    function setMicLive(live) {
+      micStand.classList.toggle("live", live);
+      micLed.setAttribute("fill", live ? "#ef4444" : "#7f1d1d");
+      micLabel.textContent = live ? "ON AIR" : "STANDBY";
+    }
 
     function extractDriveId(url) {
       const clean = String(url || "").trim();
@@ -560,6 +625,7 @@
       driveFrame.src = `https://drive.google.com/file/d/${driveId}/preview`;
       driveFrame.style.display = "block";
       isPlaying = false;
+      setMicLive(false);
       playBtn.textContent = "▶ تشغيل الراديو";
       statusNote.textContent = "تم التحويل لمشغل Drive المدمج.";
     }
@@ -618,6 +684,7 @@
       if (!slot || !slot.tracks.length) {
         trackCounter.textContent = "لا توجد تراكات لهذه الفقرة";
         externalLinkBtn.style.display = "none";
+        setMicLive(false);
         return;
       }
 
@@ -629,8 +696,6 @@
       audio.src = currentCandidate.src;
       trackCounter.textContent = `التراك ${trackIdx + 1} من ${slot.tracks.length} (إعادة تلقائية)`;
       statusNote.textContent = "";
-
-      // تحريك مؤشر الراديو حسب تقدم التراك
       needle.style.left = `${((trackIdx + 1) / slot.tracks.length) * 100}%`;
 
       if (currentCandidate.viewUrl) {
@@ -643,12 +708,14 @@
       if (autoPlay) {
         audio.play().then(() => {
           isPlaying = true;
+          setMicLive(true);
           playBtn.textContent = "⏸ إيقاف مؤقت";
         }).catch(() => {
           if (currentCandidate.isDrive && currentCandidate.driveId) {
             showDrivePreview(currentCandidate.driveId);
           } else {
             isPlaying = false;
+            setMicLive(false);
             playBtn.textContent = "▶ تشغيل الراديو";
           }
         });
@@ -660,7 +727,7 @@
       hideDrivePreview();
       activeSlotIdx = idx;
       const slot = schedule[idx];
-      nowImg.src = slot.image_url || "https://i.postimg.cc/3wByjswt/image.png";
+      nowImg.src = slot.image_url || FALLBACK_LOGO;
       nowType.textContent = slot.type || "برنامج";
       nowTime.textContent = `⏰ ${slot.start_time} — ${slot.end_time}`;
       nowTitle.textContent = slot.title;
@@ -682,6 +749,7 @@
       } else if (track.driveId) {
         showDrivePreview(track.driveId);
       } else {
+        setMicLive(false);
         statusNote.textContent = "تعذّر تشغيل الملف. افتحه عبر زر ↗.";
         playBtn.textContent = "▶ إعادة المحاولة";
       }
@@ -692,6 +760,7 @@
       if (audio.paused) {
         audio.play().then(() => {
           isPlaying = true;
+          setMicLive(true);
           playBtn.textContent = "⏸ إيقاف مؤقت";
         }).catch(() => {
           const slot = schedule[activeSlotIdx];
@@ -705,6 +774,7 @@
       } else {
         audio.pause();
         isPlaying = false;
+        setMicLive(false);
         playBtn.textContent = "▶ تشغيل الراديو";
       }
     });
